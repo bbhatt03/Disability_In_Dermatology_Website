@@ -1,0 +1,133 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  /* Dark blue — primary brand */
+  --color-brand-50: #eef3f8;
+  --color-brand-100: #dce8f3;
+  --color-brand-200: #b8cfe0;
+  --color-brand-300: #8aafc9;
+  --color-brand-700: #2a4a73;
+  --color-brand-800: #1e3a5f;
+  --color-brand-900: #152a45;
+
+  /* Rust orange — accents & highlights */
+  --color-accent: #c45c26;
+  --color-accent-dark: #a34a1e;
+  --color-accent-light: #fdf0e8;
+  --color-accent-muted: #f5e0d0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-stone-50 text-brand-800 antialiased;
+}
+
+/* Section heading accent — dark blue */
+.section-heading {
+  @apply border-l-2 border-brand-800 pl-4;
+}
+
+.section-muted {
+  @apply bg-brand-50/70;
+}
+
+/* Prose styles */
+.prose-content h2 {
+  @apply mt-12 mb-4 border-l-2 border-brand-800 pl-4 text-2xl font-bold text-brand-900 tracking-tight first:mt-0;
+}
+
+.prose-content h3 {
+  @apply mt-8 mb-3 text-lg font-semibold text-brand-900;
+}
+
+.prose-content p {
+  @apply mb-4 leading-relaxed text-brand-800/80;
+}
+
+.prose-content ul,
+.prose-content ol {
+  @apply mb-4 ml-6 space-y-2 text-brand-800/80;
+}
+
+.prose-content ul {
+  @apply list-disc;
+}
+
+.prose-content ol {
+  @apply list-decimal;
+}
+
+.prose-content li {
+  @apply leading-relaxed;
+}
+
+.prose-content a {
+  @apply text-accent underline decoration-accent/30 underline-offset-2 hover:text-accent-dark hover:decoration-accent;
+}
+
+.prose-content strong {
+  @apply font-semibold text-brand-900;
+}
+
+.prose-content blockquote {
+  @apply my-6 border-l-2 border-accent bg-accent-light py-3 pl-5 pr-4 text-brand-800/80 italic;
+}
+
+.prose-content hr {
+  @apply my-12 border-brand-100;
+}
+
+.prose-content table {
+  @apply my-6 w-full border-collapse text-sm;
+}
+
+.prose-content th {
+  @apply border border-brand-100 bg-brand-50 px-4 py-2 text-left font-semibold text-brand-900;
+}
+
+.prose-content td {
+  @apply border border-brand-100 px-4 py-2 text-brand-800/80;
+}
+
+/* Initiative page */
+.prose-initiative > hr {
+  @apply hidden;
+}
+
+.prose-initiative > h2 {
+  @apply scroll-mt-24 mt-14 border-l-2 border-brand-800 border-t border-brand-100 pl-4 pt-10 text-brand-900 first:mt-0 first:border-t-0 first:pt-0;
+}
+
+.prose-initiative > h3 {
+  @apply mt-6 text-base font-semibold uppercase tracking-wide text-brand-700;
+}
+
+.prose-initiative > table {
+  @apply overflow-hidden rounded-lg border border-brand-100;
+}
+
+/* Shared utility classes */
+.btn-primary {
+  @apply inline-flex items-center rounded-md bg-brand-800 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-brand-900;
+}
+
+.btn-secondary {
+  @apply inline-flex items-center rounded-md border border-brand-200 bg-white px-5 py-2.5 text-sm font-medium text-brand-800 transition-colors hover:bg-brand-50;
+}
+
+.link-accent {
+  @apply text-sm font-medium text-accent transition-colors hover:text-accent-dark;
+}
+
+.badge-accent {
+  @apply inline-block rounded-md bg-accent-light px-2 py-0.5 text-xs font-medium text-accent-dark;
+}
+
+.badge-brand {
+  @apply inline-block rounded-md bg-brand-50 px-2 py-0.5 text-xs font-medium text-brand-800;
+}

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="Disability in Dermatology placeholder logo">
+  <rect width="120" height="120" rx="16" fill="#eef3f8"/>
+  <rect x="8" y="8" width="104" height="104" rx="12" stroke="#8aafc9" stroke-width="1.5" stroke-dasharray="6 4" fill="none" opacity="0.7"/>
+  <ellipse cx="60" cy="52" rx="28" ry="22" fill="#dce8f3" stroke="#1e3a5f" stroke-width="1.5"/>
+  <ellipse cx="60" cy="48" rx="18" ry="14" fill="#b8cfe0" opacity="0.7"/>
+  <circle cx="60" cy="78" r="14" fill="#1e3a5f"/>
+  <circle cx="60" cy="74" r="5" fill="#eef3f8"/>
+  <path d="M60 79 L60 88 M54 84 L66 84" stroke="#eef3f8" stroke-width="2" stroke-linecap="round"/>
+  <text x="60" y="108" text-anchor="middle" fill="#8aafc9" font-family="system-ui, sans-serif" font-size="8" font-weight="500">YOUR LOGO</text>
+</svg>

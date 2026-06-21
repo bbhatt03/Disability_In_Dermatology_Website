@@ -1,0 +1,74 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import PartnerCard from '../components/PartnerCard.astro';
+import HighlightCard from '../components/HighlightCard.astro';
+import InitiativeLayout from '../components/InitiativeLayout.astro';
+import { getSortedPartners, getSortedHighlights } from '../utils/content';
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+
+  return pages.map((page) => ({
+    params: { slug: page.data.slug ?? page.id },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const rendered = await render(page);
+const { Content } = rendered;
+
+const partners = page.data.template === 'partners' ? getSortedPartners() : [];
+const highlights = page.data.template === 'highlights' ? await getSortedHighlights() : [];
+---
+
+<BaseLayout title={page.data.title} description={page.data.description}>
+  <PageHero title={page.data.title} description={page.data.description} />
+
+  {
+    page.data.template === 'initiative' ? (
+      <InitiativeLayout rendered={rendered} />
+    ) : (
+      <div class="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
+        <div class="prose-content max-w-3xl">
+          <Content />
+        </div>
+
+        {
+          page.data.template === 'partners' && partners.length > 0 && (
+            <div class="mt-16 border-t border-stone-200 pt-12">
+              <h2 class="section-heading text-2xl font-bold text-slate-900">Partner Organizations</h2>
+              <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {partners.map((partner) => (
+                  <PartnerCard partner={partner} />
+                ))}
+              </div>
+            </div>
+          )
+        }
+
+        {
+          page.data.template === 'highlights' && highlights.length > 0 && (
+            <div class="mt-16 border-t border-stone-200 pt-12">
+              <h2 class="section-heading text-2xl font-bold text-slate-900">All Highlights</h2>
+              <div class="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+                {highlights.map((item) => (
+                  <HighlightCard
+                    title={item.data.title}
+                    date={item.data.date}
+                    category={item.data.category}
+                    summary={item.data.summary}
+                    link={item.data.link}
+                    linkLabel={item.data.linkLabel}
+                  />
+                ))}
+              </div>
+            </div>
+          )
+        }
+      </div>
+    )
+  }
+</BaseLayout>
